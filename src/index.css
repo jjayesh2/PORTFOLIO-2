@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-dark-950: #050505;
+  --color-dark-900: #0a0a0a;
+  --color-dark-800: #121212;
+  --color-dark-700: #1a1a1a;
+  --color-dark-600: #262626;
+  
+  --color-cyber-orange: #ff5d22;
+  --color-cyber-amber: #f59e0b;
+  --color-cyber-emerald: #10b981;
+
+  --animate-noise-bg: noise 1s steps(4) infinite;
+
+  @keyframes noise {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1%, -1%); }
+    20% { transform: translate(-2%, 2%); }
+    30% { transform: translate(1%, -3%); }
+    40% { transform: translate(-1%, 3%); }
+    50% { transform: translate(-2%, 1%); }
+    60% { transform: translate(2%, 0%); }
+    70% { transform: translate(0%, 2%); }
+    80% { transform: translate(1%, 1%); }
+    90% { transform: translate(-1%, -2%); }
+  }
+}
+
+@utility selection-* {
+  background-color: var(--color-cyber-orange);
+  color: var(--color-dark-950);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Required for Lenis smooth-scroll */
+  }
+  
+  body {
+    background-color: var(--color-dark-950);
+    color: var(--color-neutral-100);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(255, 93, 34, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.03) 0%, transparent 40%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom selection class */
+  ::selection {
+    background-color: #ff5d22;
+    color: #050505;
+  }
+
+  /* Custom thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-dark-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-800);
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-700);
+  }
+}
+
+/* Lenis smooth scrolling helper */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Background Noise/Grain Overlay */
+.noise-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdub2lzZUZpbHRlcic+PGZlVHVyYnVsZW5jZSB0eXBlPSdmcmFjdGFsTm9pc2UnIGJhc2VGcmVxdWVuY3k9JzAuOCcgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNub2lzZUZpbHRlciknIG9wYWNpdHk9JzAuMDQnLz48L3N2Zz4=') repeat;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Custom terminal/monospace list style */
+.terminal-list {
+  list-style: none;
+}
+.terminal-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.terminal-list li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--color-cyber-orange);
+  font-family: var(--font-mono);
+}
+
+/* Magnetic effect element helper */
+.magnetic-btn {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
